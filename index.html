@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Lubex Advance - Premium Synthetic Engine Oils engineered for extreme performance.">
+    <title>Lubex Advance | Full Synthetic Engine Oil</title>
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary-gold: #F2A900;
+            --primary-gold-dim: #b37d00;
+            --dark-bg: #0a0a0a;
+            --section-bg: #141414;
+            --card-bg: #1f1f1f;
+            --light-text: #F5F5F5;
+            --muted-text: #A0A0A0;
+            --accent-red: #D32F2F;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--light-text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1, h2, h3, h4 { text-transform: uppercase; letter-spacing: 1px; }
+        .section-title { font-size: 2.8rem; text-align: center; margin-bottom: 1rem; color: #fff; }
+        .section-subtitle { font-size: 1.1rem; text-align: center; color: var(--primary-gold); margin-bottom: 4rem; text-transform: uppercase; letter-spacing: 2px;}
+
+        /* --- NAVIGATION --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 5%;
+            background-color: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .logo { font-size: 2rem; font-weight: 900; color: var(--primary-gold); letter-spacing: 3px; }
+        .logo span { color: #fff; }
+
+        .nav-links { display: flex; gap: 2rem; }
+        .nav-links a {
+            color: var(--light-text);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            transition: var(--transition);
+        }
+        .nav-links a:hover { color: var(--primary-gold); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+            background: linear-gradient(90deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.4) 100%), url('watermarked_img_7246808123444277422.jpg') center/cover no-repeat;
+            position: relative;
+        }
+        
+        .hero-content { max-width: 700px; margin-top: 5rem; animation: fadeIn 1.5s ease; }
+        .hero h1 { font-size: 4.5rem; line-height: 1.05; margin-bottom: 1.5rem; }
+        .hero h1 span { color: var(--primary-gold); }
+        .hero p { font-size: 1.3rem; margin-bottom: 2.5rem; color: #ccc; max-width: 600px; }
+        
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background-color: var(--primary-gold);
+            color: #000;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            border-radius: 2px;
+            transition: var(--transition);
+            border: 2px solid var(--primary-gold);
+        }
+        .btn:hover { background-color: transparent; color: var(--primary-gold); }
+        .btn-outline { background: transparent; color: #fff; border-color: #fff; margin-left: 1rem; }
+        .btn-outline:hover { background: #fff; color: #000; }
+
+        /* --- ABOUT / BRAND STORY --- */
+        .about { padding: 8rem 5%; background-color: var(--section-bg); display: flex; align-items: center; gap: 4rem; }
+        .about-text { flex: 1; }
+        .about-text h2 { font-size: 2.5rem; margin-bottom: 1.5rem; color: var(--primary-gold); }
+        .about-text p { font-size: 1.1rem; color: var(--muted-text); margin-bottom: 1.5rem; }
+        .about-image { flex: 1; min-height: 400px; background: #222; border-radius: 4px; display: flex; align-items: center; justify-content: center; border: 1px dashed #444; }
+
+        /* --- TECHNOLOGY / FEATURES --- */
+        .features { padding: 8rem 5%; background-color: var(--dark-bg); }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2.5rem; }
+        .feature-card {
+            background: var(--card-bg);
+            padding: 3rem 2rem;
+            border-radius: 4px;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+            border-top: 3px solid transparent;
+            transition: var(--transition);
+        }
+        .feature-card:hover { border-top: 3px solid var(--primary-gold); transform: translateY(-5px); }
+        .feature-icon { font-size: 3rem; color: var(--primary-gold); margin-bottom: 1.5rem; }
+        .feature-card h3 { font-size: 1.5rem; margin-bottom: 1rem; color: #fff; }
+        .feature-card p { color: var(--muted-text); }
+
+        /* --- 3D PRODUCT SHOWCASE (INTERACTIVE TABS) --- */
+        .showcase { padding: 8rem 5%; background-color: var(--section-bg); }
+        .showcase-container { display: flex; gap: 4rem; align-items: center; }
+        .showcase-visual { flex: 1.5; background: #000; height: 500px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-direction: column; color: #555; }
+        .showcase-details { flex: 1; }
+        .spec-list { list-style: none; margin-top: 2rem; }
+        .spec-list li { padding: 1rem 0; border-bottom: 1px solid #333; display: flex; justify-content: space-between; }
+        .spec-list li span:first-child { color: var(--muted-text); font-weight: bold; }
+        .spec-list li span:last-child { color: var(--primary-gold); font-weight: bold; }
+
+        /* --- FULL PRODUCT LINEUP --- */
+        .products { padding: 8rem 5%; background-color: var(--dark-bg); }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+        .product-item {
+            background: var(--card-bg);
+            padding: 2rem;
+            text-align: center;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+        .product-item:hover { box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .product-image { width: 100%; height: 250px; background-color: #111; margin-bottom: 1.5rem; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: #444; }
+        .product-item h4 { font-size: 1.6rem; margin-bottom: 0.5rem; color: #fff; }
+        .spec-tag { display: inline-block; background: var(--accent-red); color: #fff; padding: 0.3rem 1rem; font-size: 0.85rem; font-weight: 800; margin-bottom: 1rem; border-radius: 2px; }
+        .product-item p { color: var(--muted-text); font-size: 0.95rem; margin-bottom: 1.5rem; }
+
+        /* --- CONTACT SECTION --- */
+        .contact { padding: 8rem 5%; background: var(--section-bg); display: flex; gap: 4rem; }
+        .contact-info { flex: 1; }
+        .contact-info h2 { font-size: 2.5rem; margin-bottom: 1.5rem; color: #fff; }
+        .contact-info p { color: var(--muted-text); margin-bottom: 2rem; }
+        .info-block { margin-bottom: 1.5rem; }
+        .info-block h4 { color: var(--primary-gold); margin-bottom: 0.5rem; }
+        
+        .contact-form { flex: 1; background: var(--card-bg); padding: 3rem; border-radius: 4px; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group input, .form-group textarea { width: 100%; padding: 1rem; background: #111; border: 1px solid #333; color: #fff; font-size: 1rem; border-radius: 2px; }
+        .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--primary-gold); }
+        .form-group textarea { height: 150px; resize: vertical; }
+        .submit-btn { width: 100%; padding: 1rem; background: var(--primary-gold); color: #000; border: none; font-size: 1.1rem; font-weight: bold; cursor: pointer; text-transform: uppercase; transition: var(--transition); }
+        .submit-btn:hover { background: #fff; }
+
+        /* --- FOOTER --- */
+        footer { background: #000; padding: 4rem 5% 2rem; border-top: 1px solid #222; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 3rem; margin-bottom: 3rem; }
+        .footer-col h4 { color: #fff; margin-bottom: 1.5rem; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 0.8rem; }
+        .footer-col ul li a { color: var(--muted-text); text-decoration: none; transition: var(--transition); }
+        .footer-col ul li a:hover { color: var(--primary-gold); }
+        .footer-bottom { text-align: center; color: #555; padding-top: 2rem; border-top: 1px solid #222; font-size: 0.9rem; }
+
+        /* --- ANIMATIONS & MEDIA QUERIES --- */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        
+        @media (max-width: 900px) {
+            .about, .showcase-container, .contact { flex-direction: column; }
+            .hero h1 { font-size: 3rem; }
+            .nav-links { display: none; /* Add JS toggle for mobile menu later */ }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="logo">LUBEX <span>ADVANCE</span></div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">Our Story</a>
+            <a href="#technology">Technology</a>
+            <a href="#showcase">3D Renders</a>
+            <a href="#products">Products</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Unleash <span>Maximum</span> Performance</h1>
+            <p>Next-generation full synthetic formulation engineered for extreme temperatures, reduced friction, and absolute engine dominance.</p>
+            <div>
+                <a href="#products" class="btn">View Our Range</a>
+                <a href="#technology" class="btn btn-outline">Explore Tech</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="about">
+        <div class="about-text">
+            <h2>Precision Engineered. <br>Globally Trusted.</h2>
+            <p>At Lubex Advance, we don't just manufacture oil; we engineer liquid performance. Born from the demand for superior engine protection in the harshest environments, our synthetic blends are crafted to withstand extreme heat, heavy loads, and relentless daily driving.</p>
+            <p>From modern hypercars to heavy-duty industrial machinery, our formulas provide an unbreakable molecular shield, ensuring your engine runs cleaner, cooler, and longer.</p>
+        </div>
+        <div class="about-image">
+            <p>[Insert A+ Content Graphic / Factory Brand Image here]</p>
+        </div>
+    </section>
+
+    <!-- TECHNOLOGY SECTION -->
+    <section id="technology" class="features">
+        <h2 class="section-title">The Science of Protection</h2>
+        <p class="section-subtitle">Advanced Additive Technology</p>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🌡️</div>
+                <h3>Extreme Thermal Stability</h3>
+                <p>Engineered for extreme desert heat and severe operating conditions. Maintains optimal viscosity, preventing oil breakdown when temperatures spike.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3>Sludge & Deposit Defense</h3>
+                <p>Advanced proprietary detergents proactively clean engine internals, suspending contaminants and preventing harmful sludge build-up.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚙️</div>
+                <h3>Friction Mitigation</h3>
+                <p>Creates a micro-thin, hyper-durable protective film on metal surfaces, significantly reducing wear during cold starts and high-RPM loads.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3D SHOWCASE SECTION (Perfect for your 3D Renders) -->
+    <section id="showcase" class="showcase">
+        <h2 class="section-title">Advance MAX Series</h2>
+        <p class="section-subtitle">Interactive Product View</p>
+        
+        <div class="showcase-container">
+            <div class="showcase-visual">
+                <h3>[Insert 3D Exploded View Render Here]</h3>
+                <p>Ideal spot for a 3D structural render or a looping WebGL animation.</p>
+            </div>
+            <div class="showcase-details">
+                <h3 style="font-size: 2rem; color: var(--primary-gold); margin-bottom: 1rem;">Advance MAX 5W-40</h3>
+                <p style="color: var(--muted-text); margin-bottom: 2rem;">Our flagship full-synthetic motor oil, designed to provide unparalleled performance and protection for high-performance and luxury European vehicles.</p>
+                
+                <ul class="spec-list">
+                    <li><span>API Specification</span> <span>SP / CF</span></li>
+                    <li><span>ACEA Specification</span> <span>A3/B4</span></li>
+                    <li><span>Viscosity Index</span> <span>172</span></li>
+                    <li><span>Pour Point</span> <span>-42°C</span></li>
+                    <li><span>Flash Point</span> <span>230°C</span></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- FULL PRODUCT LINEUP -->
+    <section id="products" class="products">
+        <h2 class="section-title">Our Premium Synthetics</h2>
+        <p class="section-subtitle">Find the right formula for your engine</p>
+
+        <div class="product-grid">
+            <!-- Product 1 -->
+            <div class="product-item">
+                <div class="product-image">
+                    [Insert 3D Render: 5W-40 Gold Bottle]
+                </div>
+                <h4>Advance MAX</h4>
+                <span class="spec-tag">5W-40 Full Synthetic</span>
+                <p>Maximum wear protection for high-performance engines under extreme stress.</p>
+                <a href="#" style="color: var(--primary-gold); text-decoration: none; font-weight: bold;">View Data Sheet &rarr;</a>
+            </div>
+            
+            <!-- Product 2 -->
+            <div class="product-item">
+                <div class="product-image">
+                    [Insert 3D Render: 0W-20 Green/Eco Bottle]
+                </div>
+                <h4>Eco-Glide Ultra</h4>
+                <span class="spec-tag">0W-20 Full Synthetic</span>
+                <p>Optimized for modern compact engines and hybrids, maximizing fuel efficiency.</p>
+                <a href="#" style="color: var(--primary-gold); text-decoration: none; font-weight: bold;">View Data Sheet &rarr;</a>
+            </div>
+            
+            <!-- Product 3 -->
+            <div class="product-item">
+                <div class="product-image">
+                    [Insert 3D Render: 10W-40 Silver/Heavy Bottle]
+                </div>
+                <h4>Titan Heavy Duty</h4>
+                <span class="spec-tag">10W-40 Semi-Synthetic</span>
+                <p>Robust formulation for heavy commercial loads and high-mileage industrial use.</p>
+                <a href="#" style="color: var(--primary-gold); text-decoration: none; font-weight: bold;">View Data Sheet &rarr;</a>
+            </div>
+            
+             <!-- Product 4 -->
+             <div class="product-item">
+                <div class="product-image">
+                    [Insert 3D Render: 15W-50 Racing Bottle]
+                </div>
+                <h4>Track Spec-R</h4>
+                <span class="spec-tag">15W-50 Racing Synthetic</span>
+                <p>Formulated with extra zinc and phosphorus for track days and motorsport applications.</p>
+                <a href="#" style="color: var(--primary-gold); text-decoration: none; font-weight: bold;">View Data Sheet &rarr;</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="contact">
+        <div class="contact-info">
+            <h2>Partner With Us</h2>
+            <p>Interested in distributing Lubex Advance in your region? Connect with our global sales team to discuss wholesale opportunities, technical specifications, and brand partnerships.</p>
+            
+            <div class="info-block">
+                <h4>Global Headquarters</h4>
+                <p>Dubai, United Arab Emirates<br>Commercial Industrial Zone</p>
+            </div>
+            <div class="info-block">
+                <h4>Contact Details</h4>
+                <p>Email: sales@lubexadvance.com<br>Phone: +971 (0) 4 123 4567</p>
+            </div>
+        </div>
+        
+        <div class="contact-form">
+            <form action="#" method="POST" id="leadForm">
+                <div class="form-group">
+                    <input type="text" placeholder="Full Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Email Address" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" placeholder="Company / Dealership Name">
+                </div>
+                <div class="form-group">
+                    <textarea placeholder="How can we help you?" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo" style="font-size: 1.5rem; margin-bottom: 1rem;">LUBEX <span>ADVANCE</span></div>
+                <p style="color: var(--muted-text); font-size: 0.9rem;">Engineering maximum performance through advanced synthetic lubrication.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Products</h4>
+                <ul>
+                    <li><a href="#">Passenger Car Motor Oil</a></li>
+                    <li><a href="#">Heavy Duty Diesel Oil</a></li>
+                    <li><a href="#">Motorcycle Oil</a></li>
+                    <li><a href="#">Industrial Lubricants</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Technology</a></li>
+                    <li><a href="#">Safety Data Sheets (SDS)</a></li>
+                    <li><a href="#">Careers</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Lubex Advance Lubricants. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Simple JavaScript for Form Submission prevention (Demo Only) -->
+    <script>
+        document.getElementById('leadForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your inquiry. Our sales team in Dubai will contact you shortly.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
